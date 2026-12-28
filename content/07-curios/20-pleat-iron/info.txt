@@ -1,0 +1,7 @@
+# 褶皱把铁
+把手：木头
+褶皱部分及底座：铁
+
+# Pleat iron
+Handle：Wood
+Body & Base：iron

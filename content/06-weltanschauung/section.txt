@@ -1,0 +1,3 @@
+name: 界观 Weltanschauung
+type: photos
+address: category/weltanschauung

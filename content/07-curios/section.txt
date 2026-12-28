@@ -1,0 +1,3 @@
+name: 集物 Curios
+type: objects
+address: category/curios

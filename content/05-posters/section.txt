@@ -1,0 +1,3 @@
+name: 海报 Video & posters
+type: posters
+address: category/posters
