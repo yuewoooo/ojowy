@@ -19,7 +19,7 @@ def slug(p): return re.sub(r'^\d+-', '', p.name)
 def folders(p): return sorted(x for x in p.iterdir() if x.is_dir() and x.name != 'thumbs' and not x.name.startswith(('.', '_')))
 def images(p): return sorted(x for x in p.iterdir() if x.suffix.lower() in IMAGES and x.stem != 'thumb')
 
-def media(p): return sorted(x for x in p.iterdir() if x.suffix.lower() in IMAGES | VIDEOS)
+def media(p): return sorted(x for x in p.iterdir() if x.suffix.lower() in IMAGES | VIDEOS and x.stem != 'thumb')
 
 def size(p):
     """Width and height, so pages don't jump while images load."""
@@ -120,7 +120,7 @@ def main():
         li = ''.join(f'<li><a href="{by[k]["url"]}/">{esc(by[k]["name"])}</a></li>' for k in keys if k in by)
         return f'<li class="{cls}"><button type="button">{label}</button><ul>{li}</ul></li>'
     page('', '', 'home', '<ul class="entry">' + entry('none-flat', '非平面 Non-flat', ['category/posters', 'category/handmade', 'category/curios'])
-         + entry('flat', '平面 Flat', ['branding', 'ui', 'exhibitions', 'category/weltanschauung']) + '</ul>', left=False)
+         + entry('flat', '平面 Flat', ['branding', 'ui', 'exhibitions', 'special-projects', 'category/weltanschauung']) + '</ul>', left=False)
     for s in sections:
         for p in s['pages']:
             body = ''
@@ -134,12 +134,13 @@ def main():
             cells = ''
             for n, p in enumerate(folders(s['dir'])):
                 text = read(p/'info.txt') if (p/'info.txt').exists() else '# ' + slug(p)
-                pics = images(p); base = f'{slug(p)}-{p.name.split("-")[0]}'
-                if not pics: print('No images in', p); continue
+                pics = media(p); stills = images(p); base = f'{slug(p)}-{p.name.split("-")[0]}'
+                if not stills: print('No images in', p); continue
                 for f in pics: copy(f, f"{s['url']}/{base}/{f.name}")
-                th = next((x for x in p.iterdir() if x.stem == 'thumb'), pics[0]); copy(th, f"{s['url']}/{base}/{th.name}")
+                th = next((x for x in p.iterdir() if x.stem == 'thumb'), stills[0]); copy(th, f"{s['url']}/{base}/{th.name}")
+                moving = ' class="moving"' if len(pics) > len(stills) else ''
                 name = ' '.join(l[2:] for l in text.splitlines() if l.startswith('# '))
-                cells += f'<div><a href="{base}/{pics[0].name}" data-images="{"|".join(f"{base}/{f.name}" for f in pics)}">{img(f"{base}/{th.name}", th, name, n > 8)}</a><div class="text" hidden>{caption(text)}</div></div>\n'
+                cells += f'<div><a href="{base}/{pics[0].name}" data-images="{"|".join(f"{base}/{f.name}" for f in pics)}"{moving}>{img(f"{base}/{th.name}", th, name, n > 8)}</a><div class="text" hidden>{caption(text)}</div></div>\n'
             page(s['url'], s['name'], 'grid-page', f'<div class="grid" data-kind="{s["type"]}">\n{cells}</div>')
         if s['type'] == 'photos':
             cells = ''

@@ -1,4 +1,4 @@
 site name: YueWooo's WorkShop
 address: https://ojowy.com
 email: yue.woooo@gmail.com
-footer: Copyright © 2016 by Yuewoooo's Workshop. All Rights Reserved.
+footer: Copyright © 2026 by Yuewoooo's Workshop. All Rights Reserved.

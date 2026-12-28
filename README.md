@@ -18,6 +18,7 @@ Don't edit `docs` by hand: it is rewritten on every build.
 Create a folder such as `content/07-curios/00-blue-teapot/`. The number sets the order: lowest comes first.
 Put in it:
 - `01.jpg`, `02.jpg`...: the photos (the originals are 860 x 550)
+- `00-video.mp4`: a video, if there is one. It shows in file name order with the photos
 - `thumb.jpg`: a square thumbnail (optional; the first photo is used if there isn't one)
 - `info.txt`: the caption. Lines starting with `# ` are titles:
 

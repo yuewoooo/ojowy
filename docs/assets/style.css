@@ -99,7 +99,8 @@ dialog.dark::backdrop{background:rgba(0,0,0,.88)}
 .dark .caption{display:none}
 .stage{display:flex;align-items:center;justify-content:center}
 .stage img,.stage video{max-height:calc(100vh - 120px);width:auto;max-width:100%;user-select:none}
-dialog:not(.dark) .stage img{width:100%;max-height:none}
+dialog:not(.dark) .stage img,dialog:not(.dark) .stage video{width:100%;max-height:none}
+.film .dots{position:static;padding:12px 0}
 .v-close{position:absolute;top:35px;right:20px;width:47px;height:75px;background:url(images/close.png) no-repeat;z-index:3}
 .dark .v-close{position:fixed;right:40px;background-image:url(images/light-close.png)}
 .v-prev,.v-next{position:fixed;top:50%;margin-top:-50px;width:50px;height:100px;background:no-repeat center;z-index:3}
