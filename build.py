@@ -167,6 +167,8 @@ def main():
         f.write_text(f'<!DOCTYPE html><meta charset="utf-8"><title>{esc(SITE)}</title><link rel="canonical" href="{URL}/{new}/"><meta http-equiv="refresh" content="0;url={t}"><a href="{t}">{esc(SITE)}</a>', encoding='utf-8')
     (OUT/'404.html').write_text(f'<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>404 – {esc(SITE)}</title><body style="font:16px/1.8 sans-serif;text-align:center;padding:20vh 20px;color:#444"><p>找不到这个页面<br>This page could not be found.</p><p><a href="/">{esc(SITE)}</a></p>', encoding='utf-8')
     (OUT/'.nojekyll').write_text('')
+    # tells GitHub Pages which domain this site uses; without it the domain disconnects
+    (OUT/'CNAME').write_text(URL.split('://')[-1])
     (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{URL}/{u + "/" if u else ""}</loc></url>' for u in written) + '</urlset>\n', encoding='utf-8')
     print(f'Done: {len(written)} pages in {OUT}')
 
