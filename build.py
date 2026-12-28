@@ -119,8 +119,8 @@ def main():
     def entry(cls, label, keys):
         li = ''.join(f'<li><a href="{by[k]["url"]}/">{esc(by[k]["name"])}</a></li>' for k in keys if k in by)
         return f'<li class="{cls}"><button type="button">{label}</button><ul>{li}</ul></li>'
-    page('', '', 'home', '<ul class="entry">' + entry('none-flat', '非平面 Non-flat', ['category/posters', 'category/handmade', 'category/curios'])
-         + entry('flat', '平面 Flat', ['branding', 'ui', 'exhibitions', 'special-projects', 'category/weltanschauung']) + '</ul>', left=False)
+    page('', '', 'home', '<ul class="entry">' + entry('none-flat', '非平面 Non-flat', ['special-projects', 'category/posters', 'category/handmade', 'category/curios'])
+         + entry('flat', '平面 Flat', ['branding', 'ui', 'exhibitions', 'category/weltanschauung']) + '</ul>', left=False)
     for s in sections:
         for p in s['pages']:
             body = ''
